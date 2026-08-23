@@ -1,71 +1,63 @@
 /* google font */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;800&family=VT323&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;800&family=VT323&display=swap");
 
 /* layout */
 
 :root {
   --primary: #1aac83;
-  --error:#e7195a;
+  --error: #e7195a;
 }
-
 
 body {
-  background : #f1f1f1;
-  margin:0;
-  font-family: 'Poppins', sans-serif;
+  background: #f1f1f1;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
 }
- 
+
 header {
-  background : #fff;
-  padding:10px 140px ;
+  background: #fff;
+  padding: 10px 140px;
 }
 
 header.container {
   max-width: 1400px;
   margin: 0 auto;
-  padding:10px 20px;
-  display:flex;
-  align-items: center; 
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
   justify-content: space-between;
 }
 
-header a{
+header a {
   color: #333;
   text-decoration: none;
 }
 
-.pages{
-  max-width: 1400px;
-  padding:20px 120px;
-  margin: 0 auto;
-}
-
-
 /* homepage */
 
-.home {
+/* .home {
   display: grid;
   grid-template-columns: 3fr 1fr;
   gap:100px;
   
-}
+} */
 
 .workout-details {
   background: #fff;
   border-radius: 4px;
   margin: 20px;
-  margin-right: auto;
+  /* margin-right: auto; */
   /* margin-left: 50px; */
   /* max-width: 100%; */
   padding: 20px;
   position: relative;
-  box-shadow: 2px 2px 5px rgba(0,0,0,0.05); /* this is to give it some depth */
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.05); /* this is to give it some depth */
 }
 
 .workout-details h4 {
-  margin : 0 0 10px 0; /* top right bottom left */
+  margin: 0 0 10px 0; /* top right bottom left */
   font-size: 1.2em;
-  color: var(--primary)
+  color: var(--primary);
 }
 
 .workout-details p {
@@ -74,7 +66,7 @@ header a{
   color: #555;
   /* position: relative; */
 }
- 
+
 /* requirent delete button ko top right corner me lejana */
 /* .workout-details button{
   font-family: "poppins", monospace;
@@ -87,101 +79,104 @@ header a{
   cursor: pointer;
 } */
 
-
-
 /* for delete button later */
 .workout-details span {
   position: absolute;
-  top:20px;
+  top: 20px;
   right: 20px;
   cursor: pointer;
   background: #f1f1f1;
-  padding:6px;
+  padding: 6px;
   border-radius: 50%;
-  color:#333;
+  color: #333;
 }
-  
+
+@media (max-width:350px) {
+  .form-container{
+    margin:5px;
+  }
+  form label{
+    max-width: 200px;
+  }
+}
 
 
-  form{
-   
-    display: flex;
-    flex-direction: column;
-    margin:10px auto;
-    width: 100%;
-    /* max-width:fit-content; */
-    /* margin-right: auto;
+form {
+  display: flex;
+  flex-direction: column;
+  margin: 10px 20px;
+  margin-left: 10px;
+  margin-bottom: 0;
+  width: 100%;
+  padding: 10px;
+  gap: 10px;
+  /* max-width:fit-content; */
+  /* margin-right: auto;
     margin-left: -30px; */
-  }
+}
 
-  form h3 {
-    margin-bottom: 10px;
-  }
+form h3 {
+  margin-bottom: 10px;
+}
 
-  .create button{
-    padding:4px 12px;
-    border-radius: 4px;
-    margin:20px 0px 0px 4px ;
-    border: transparent;
-    color:#f1f1f1;
-    background-color:var(--primary);
-    cursor: pointer;
-  }
+.create button {
+  padding: 4px 12px;
+  border-radius: 4px;
+  margin: 10px 0px 10px 4px;
+  border: transparent;
+  color: #f1f1f1;
+  background-color: var(--primary);
+  cursor: pointer;
+}
 
-  .create input{
-    display: block;
-    padding: 4px;
-    margin-top: 10px;
-    border: transparent;
-    border-radius: 4px;
-    width: 100%;
-    max-width: 270px;
-  }
+.create input {
+  display: block;
+  padding: 4px;
+  margin-top: 10px;
+  border: transparent;
+  border-radius: 4px;
+  width: 100%;
+  max-width: 300px;
+}
 
-  label{
-    display: block;
-    padding-top: 10px ;
-    padding-left: 4px;
-  }
-  
+.create label {
+  display: block;
+  /* padding-top: 10px ; */
+  padding-left: 4px;
+  width: 300px;
+}
 
-  /* .space-right{
+/* .space-right{
     margin: 10px;
     border: 1px;
     width: 10%;
   } */
 
- /* .form-container{
+/* .form-container{
   display: flex;
  } */
 
-
- div.error{
-   margin-top: 20px;
-   display:flex;
-   justify-content: center;
-   align-items:center;
-   padding: 10px;
-   background-color: #fef3fe;
-   border: 1px solid var(--error);
-   border-radius:4px;
-   color:var(--error);
-   width:100%;
-   height:fit-content;
-   position: relative;
- }
-
- input.error{
+div.error {
+  /* vo div pata karo jiska classname error ho ; no space rule*/
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  background-color: #fef3fe;
   border: 1px solid var(--error);
- }
+  border-radius: 4px;
+  color: var(--error);
+  width: 100%;
+  height: fit-content;
+  position: relative;
+}
 
+input.error {
+  border: 1px solid var(--error);
+}
 
-
-
-
-
-
- .error-popup{
+.error-popup {
   padding: 10px;
   border: 1px solid var(--primary);
   background-color: #fff;
@@ -189,16 +184,69 @@ header a{
   color: var(--error);
   box-shadow: #333;
   z-index: 1;
- }
+}
 
+/* edit popup */
 
- /* label{
+.edit-overlay-layer {
+  /* parent should be responsible to centering the child and knows where the middle of screen is */
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.4); /* it gives the modal real feel*/
+}
+
+.edit-popup-child {
+  /* child is responsible for it's own size and box like view */
+
+  background: #f1f1f19e;
+  padding: 24px;
+  border-radius: 8px;
+
+  width: 90%;
+  max-width: 333px;
+}
+
+.edit-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.edit-fields input {
+  padding: 1px 0;
+  font-family: var(--primary);
+  font-size: 14px;
+}
+
+.edit-popup-btn {
+  display: flex;
+  gap: 4px;
+}
+.edit-popup-btn button {
+  /* jis bhi element ka classname edit-popup-btn ho uske ander ke jobhi button hai unko select karo; space rule*/
+  border: transparent;
+  border-radius: 4px;
+  background-color: rgba(145, 177, 207, 0.703);
+  padding: 4px;
+  font-family: var(--primary);
+  margin-top: 10px;
+}
+
+/* label{
   position: relative;
  } */
- .popup{
-   display: flex;
-   position: absolute;
- }
+.popup {
+  display: flex;
+  position: absolute;
+}
 
 /*  css lesson: 
 
@@ -214,10 +262,60 @@ Only then use margins.
 
 */
 
+/* mobile first approach responsiveness : experiment */
 
+/* Base styles (mobile first) */
+header {
+  padding: 10px 20px; /* smaller padding for mobile */
+}
 
+.home {
+  display: flex; /* stack columns on mobile */
+  flex-direction: column-reverse;
+  font-size: small;
+  overflow: hidden;
+}
 
+.form-container {
+  padding: 10px;
+  padding-bottom: 0;
+  display: flex;
+  justify-content: center;
+  border-bottom: 30px solid #fff;
+}
 
+/* Tablet screens (≥768px) */
+@media (min-width: 768px) {
+  header {
+    padding: 10px 60px;
+  }
 
+  .home {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    font-size: medium;
+  }
 
+  .form-container {
+    border: none;
+  }
+}
 
+/* Laptop screens (≥1024px) */
+@media (min-width: 1024px) {
+  header {
+    padding: 10px 140px;
+  }
+
+  .home {
+    grid-template-columns: 3fr 1fr;
+    gap: 100px;
+    font-size: large;
+  }
+  .pages {
+    max-width: 1400px;
+    padding: 20px 120px;
+    margin: 0 auto;
+  }
+}

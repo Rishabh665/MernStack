@@ -5,9 +5,9 @@ import ErrorPopup from "./ErrorPopup";
 
 const WorkoutForm = () => {
   const { dispatch } = useWorkoutsContext();
-  const [title, setTitle] = useState("");
-  const [load, setLoad] = useState("");
-  const [reps, setReps] = useState("");
+  const [title, setTitle] = useState(""); // even when the input type is number, still javascript receievs as string value
+  const [load, setLoad] = useState("");  // that's why we take inital value "" 
+  const [reps, setReps] = useState("");  // empty string
   const [error, setError] = useState(null);
   const [emptyFields, setEmptyFields] = useState([]);
   const [errorPopup, setErrorPopup] = useState([]);

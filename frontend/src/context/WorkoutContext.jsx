@@ -24,6 +24,20 @@ export const workoutsReducer = (state, action) => {
           workouts: state.workouts.filter((w)=>w._id !== action.payload._id)
         }
 
+        case "UPDATE_WORKOUT":
+          return {
+            // workouts: state.workouts.filter((w)=>w._id !== action.payload._id).push(action.payload) // this not works because the most updating is not removing , so filter is not suitable
+            // also .push() returns length of array not array itself that's why workouts: [], become like workouts: 4  // error workouts.map is not a function
+          
+            workouts: state.workouts.map((w)=>{
+              if(w._id === action.payload._id){
+                return action.payload
+              }else{
+                return w;
+              }
+            })
+          }
+
     default:
       return state;
   }

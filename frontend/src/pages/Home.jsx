@@ -1,10 +1,11 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 // components
 import WorkoutDetails from "../components/WorkoutDetails";
 import WorkoutForm from "../components/WorkoutForm";
 import { useWorkoutsContext } from "../hooks/useWorkoutContext";
 import DeleteWorkout from "../components/DeleteWorkout";
+import EditWorkoutPopup from "../components/EditWorkoutPopup";
 
 const Home = () => {
   // const [workouts, setWorkouts] = useState(null);
@@ -15,11 +16,12 @@ const Home = () => {
 
   useEffect(() => {
     const fetchWorkouts = async () => {
-      const response = await fetch(`${API}/api/getWorkouts`); // cors origin ki jugad during development ,
+      const response = await fetch(`${API}/api/getWorkouts`); 
+
+      // cors origin ki jugad during development proxy setup in vite.config.js ,
       // this trick only work of CRA, proxy:"localhost of backend server" in frontend package.json
       // for vite
 
-      
       const json = await response.json(); // this is for parsing fetched data into json
 
       // check if the response is ok using "ok" property
@@ -27,32 +29,69 @@ const Home = () => {
       if (response.ok) {
         // setWorkouts(json); // json gone be array of workout documents (objects)
 
-        dispatch({ type: "SET_WORKOUTS", payload: json });
+        dispatch({ type: "SET_WORKOUTS", payload: json }); // dispacth(action) : action object hai with property "type" and "payload"
       }
     };
 
     fetchWorkouts();
-  }, [dispatch]);  // although i don't face any error in vite during date-fns; but i feel adding dependency to useEffect here is good practice;
+  }, [dispatch]); // although i don't face any error in vite during date-fns; but i feel adding dependency to useEffect here is good practice;
+
+  // home is responsible for showing all workout, select edit workout , display of popup edit
+
+  const [selectedWorkout, setSelectedWorkout] = useState(null);
+
+  const [isEditPopupOpen, setIsEditPopupOpen] = useState(false);
+
+  const handleEditButton = (workout) => {
+    setSelectedWorkout(workout);
+    setIsEditPopupOpen(true);
+  };
+
+  const handleCancelEdit = () => {
+    setSelectedWorkout(null);
+    setIsEditPopupOpen(false);
+  };
+
+  // parent home child ko ek function provide kar raha hai as prop , so that child can communicate that edit button is clicked and also provide which on by child
 
   return (
     <div className="home">
-      <div className="workouts">
-        {workouts &&
-          workouts.map((workout) => {
-            return (
-              <div>
-                <WorkoutDetails key={workout._id} workout={workout} />
-                {/* <DeleteWorkout objId={workout._id}/> */}
-                {console.log(workout)}
-              </div>
-            );
-          })}
-      </div>
+      {
+        <div className="workouts">
+          {workouts &&
+            workouts.map((workout, i) => {
+              return (
+                <div key={i}>
+                  <WorkoutDetails
+                    key={workout._id}
+                    workout={workout}
+                    onEdit={handleEditButton}
+                  />
+                  {/* <DeleteWorkout objId={workout._id}/> */}
+                </div>
+              );
+            })}
+        </div>
+      }
+      {
+        <div className="form-container">
+          <WorkoutForm />
+          {/* <div className="space-right"></div> */}
+        </div>
+      }
 
-      <div className="form-container">
-        <WorkoutForm />
-        {/* <div className="space-right"></div> */}
-      </div>
+      
+        {isEditPopupOpen && (
+          <div className="edit-overlay-layer">
+          <div className="edit-popup-child">
+            <EditWorkoutPopup
+              workout={selectedWorkout}
+              onCancel={handleCancelEdit}
+            />
+          </div>
+           </div>
+        )}
+     
     </div>
   );
 };
