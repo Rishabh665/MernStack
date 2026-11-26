@@ -1,17 +1,28 @@
 import { useState } from "react";
 import { useWorkoutsContext } from "../hooks/useWorkoutContext";
+import {useAuthContext} from "../hooks/useAuthContext";
 
 const DeleteWorkout = ({ objId }) => {
-  const [error, setError] = useState(null);
   const {dispatch} = useWorkoutsContext();
+  const {user} = useAuthContext();
+  const [error, setError] = useState(null);
 
   const handleClick = async () => {
     const workoutId = objId;
     // typo be aware ok!
 
+
+    if(!user){
+      setError({message:"Unauthorized action"});
+      return;
+    }
+
     try {
-      const response = await fetch("/api/deleteWorkout/"+ objId, {
-        method: "DELETE"
+      const response = await fetch("/api/deleteWorkout/"+ workoutId, {
+        method: "DELETE",
+        headers: {
+          "Authorization":`Bearer ${user.token}`
+        }
       });
        
   

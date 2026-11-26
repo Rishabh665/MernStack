@@ -7,6 +7,8 @@ require("node:dns/promises").setServers(["1.1.1.1", "8.8.8.8"]);
 //checking uri (debugging)
 // console.log("MONG_URI=", !!process.env.MONG_URI)
 
+// // Imports ------------------------------------------------------------------------------------------------------------------
+
 // importing express packages (express provides abstraction layer on top of node.js framework,
 //  to create backend api in a simple way where low level work is handled by express so that we can simply focus on functionality/business logic)
 const express = require("express");
@@ -14,10 +16,18 @@ const express = require("express");
 // importing Cors packages
 const cors = require("cors");
 
+// routes import
+
+const workoutRoutes = require("./routes/workoutsRoutes");
+
+const userRoutes = require("./routes/userRoutes");
+
+// // ----------------------------------------------------------------------------------------------------------------------------
+
 //creating express application object by calling express factory function from Express packages (library/framework)
 const app = express();
 
-//middleware
+//middleware ------------------------------------------------------------------------------
 
 const allowedOrigins = [
   "http://localhost:3000", // local frontend server
@@ -39,13 +49,16 @@ app.use((req, res, next) => {
   next();
 });
 
-// routes import
+// -----------------------------------------------------------------------------------------
 
-const workoutRouter = require("./routes/workoutsRoutes");
+// register routes:-
 
-// routes registeration
+// user routes  : Public
+app.use("/api/user", userRoutes);
 
-app.use("/api", workoutRouter);
+// workout routes : Authorized
+// passes through Authorization middleware
+app.use("/api", workoutRoutes);
 
 //default route
 

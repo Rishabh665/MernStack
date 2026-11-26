@@ -4,19 +4,24 @@ import { useEffect, useState } from "react";
 import WorkoutDetails from "../components/WorkoutDetails";
 import WorkoutForm from "../components/WorkoutForm";
 import { useWorkoutsContext } from "../hooks/useWorkoutContext";
-import DeleteWorkout from "../components/DeleteWorkout";
+import {useAuthContext} from "../hooks/useAuthContext";
+// import DeleteWorkout from "../components/DeleteWorkout";
 import EditWorkoutPopup from "../components/EditWorkoutPopup";
 
 const Home = () => {
   // const [workouts, setWorkouts] = useState(null);
 
   const { workouts, dispatch } = useWorkoutsContext();
+  const {user} = useAuthContext();
 
   const API = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
     const fetchWorkouts = async () => {
-      const response = await fetch(`${API}/api/getWorkouts`); 
+      const response = await fetch(`${API}/api/getWorkouts`, {
+        headers:{
+          "Authorization":`Bearer ${user.token}`
+        }}); 
 
       // cors origin ki jugad during development proxy setup in vite.config.js ,
       // this trick only work of CRA, proxy:"localhost of backend server" in frontend package.json
@@ -33,8 +38,10 @@ const Home = () => {
       }
     };
 
-    fetchWorkouts();
-  }, [dispatch]); // although i don't face any error in vite during date-fns; but i feel adding dependency to useEffect here is good practice;
+    if(user){
+        fetchWorkouts();
+    }
+  }, [dispatch,user]); // although i don't face any error in vite during date-fns; but i feel adding dependency to useEffect here is good practice;
 
   // home is responsible for showing all workout, select edit workout , display of popup edit
 
@@ -52,7 +59,7 @@ const Home = () => {
     setIsEditPopupOpen(false);
   };
 
-  // parent home child ko ek function provide kar raha hai as prop , so that child can communicate that edit button is clicked and also provide which on by child
+  // parent:<home/> child:<EditWorkoutPopup/> ko ek function provide kar raha hai as prop , so that child can communicate that edit button is clicked and also provide which on by child
 
   return (
     <div className="home">

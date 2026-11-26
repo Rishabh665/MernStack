@@ -2,7 +2,7 @@ const mongoose = require("mongoose"); // importing mongoose packages ; mongoose 
 
 const Schema = mongoose.Schema; // storing mongoose Schema contructor function reference
 
-const workoutSchema = new Schema(  // creating new Schema instance 
+const workoutSchema = new Schema( // creating new Schema instance
   {
     title: {
       type: String,
@@ -16,15 +16,17 @@ const workoutSchema = new Schema(  // creating new Schema instance
       type: Number,
       required: true,
     },
+    user_id: {
+      type: String,
+      required: true,
+    },
   },
   { timestamps: true },
 );
 
 // created model name is "Workout" here
-const createdModel = mongoose.model("Workout", workoutSchema); 
+const createdModel = mongoose.model("Workout", workoutSchema);
 
 // mongoose automatically converts it to a collection name:'workouts'
 
 module.exports = createdModel;
-
-

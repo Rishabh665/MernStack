@@ -1,22 +1,30 @@
 // creating a template for workout data
 
-import { useEffect, useState } from "react";
 import { useWorkoutsContext } from "../hooks/useWorkoutContext";
+import {useAuthContext} from "../hooks/useAuthContext";
 
 // import date-fns function
 
 import formatDistanceToNow from "date-fns/formatDistanceToNow";
 
 const WorkoutDetails = ({ workout,onEdit }) => {
-  const [editWorkout, setEditWorkout] = useState([]); // null object wise store kartewaqt but requirement to store multiple objects so array of object
   const { dispatch } = useWorkoutsContext();
-
+  const {user} = useAuthContext();
+  //const [editWorkout, setEditWorkout] = useState([]); // null object wise store kartewaqt but requirement to store multiple objects so array of object
   const deleteWorkout = async () => {
+
+    if(!user){
+      return;
+    }
+
     const API = import.meta.env.VITE_API_URL;
 
     try {
       const response = await fetch(`${API}/api/deleteWorkout/${workout._id}`, {
         method: "DELETE",
+        headers:{
+          "Authorization":`Bearer ${user.token}`
+        }
       });
       const json = await response.json();
 

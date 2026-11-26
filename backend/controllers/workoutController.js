@@ -7,11 +7,22 @@ const Workout = require("../models/workoutModel");
 
 const getAllWorkouts = async (req, res) => {
   const workouts = await Workout.find({}).sort({ createdAt: -1 });
+
   // {} empty object to find all document
+  // {user_id} jo workout document ki user_id === hogi req.user._id ke wahi directly filtered hokar hume miljaygen
   // {reps:20} like this inside find(), will give all docs from db where reps = 20;
   // sort based on time when created in descending order: means newest first;
 
-  res.status(200).json(workouts); // workouts: array of objects, where each object represent a workout
+  //  console.log(JSON.stringify(workouts)); experiment
+  
+  const filteredWorkouts = workouts.filter((w) => {
+    if (w.user_id === req.user._id.toString()) {
+      return w;
+    }
+  });
+  console.log(filteredWorkouts);
+
+  res.status(200).json(filteredWorkouts); // workouts: array of objects, where each object represent a workout
 };
 
 // get a single workout
@@ -46,27 +57,32 @@ const getWorkout = async (req, res) => {
 
 const createWorkout = async (req, res) => {
   const { title, load, reps } = req.body;
- 
+
   // error handling
   let emptyFields = [];
 
-    if (!title) {
-      emptyFields.push("title");
-    } 
-    if (!load) {
-      emptyFields.push("load");
-    }
-    if (!reps) {
-      emptyFields.push("reps");
-    }
+  if (!title) {
+    emptyFields.push("title");
+  }
+  if (!load) {
+    emptyFields.push("load");
+  }
+  if (!reps) {
+    emptyFields.push("reps");
+  }
 
-    if(emptyFields.length>0){
-      return res.status(400).json({error:"Please fill all the fields", emptyFields})
-    }
+  if (emptyFields.length > 0) {
+    return res
+      .status(400)
+      .json({ error: "Please fill all the fields", emptyFields });
+  }
 
   // add document to database
   try {
-    const workout = await Workout.create({ title, reps, load });
+    console.log(req.user, "vs", req.user._id);
+    console.log(typeof req.user._id);
+    const user_id = req.user._id;
+    const workout = await Workout.create({ title, reps, load, user_id });
 
     res.status(201).json(workout);
   } catch (error) {

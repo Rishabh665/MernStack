@@ -1,10 +1,13 @@
 import { useState } from "react";
 
 import { useWorkoutsContext } from "../hooks/useWorkoutContext";
+import {useAuthContext} from "../hooks/useAuthContext";
 import ErrorPopup from "./ErrorPopup";
 
 const WorkoutForm = () => {
   const { dispatch } = useWorkoutsContext();
+  const {user} = useAuthContext();
+
   const [title, setTitle] = useState(""); // even when the input type is number, still javascript receievs as string value
   const [load, setLoad] = useState("");  // that's why we take inital value "" 
   const [reps, setReps] = useState("");  // empty string
@@ -14,6 +17,11 @@ const WorkoutForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if(!user){
+      setError("You must be logged in.")
+      return;
+    }
 
     const API = import.meta.env.VITE_API_URL;
 
@@ -26,6 +34,7 @@ const WorkoutForm = () => {
         body: JSON.stringify(workout),
         headers: {
           "Content-Type": "application/json",
+          "Authorization": `Bearer ${user.token}`
         },
       },
     );
@@ -98,7 +107,7 @@ const WorkoutForm = () => {
           type="text"
           onChange={(e) => handleTitle(e)}
           value={title}
-          className={emptyFields.includes("title") ? "error" : ""} // dynamic className : error handling
+          className={emptyFields?.includes("title") ? "error" : ""} // dynamic className : error handling
         />
       </label>
 
@@ -108,7 +117,7 @@ const WorkoutForm = () => {
           // type="number"
           onChange={(e) => handleLoad(e)}
           value={load}
-          className={emptyFields.includes("load") ? "error" : ""} // dynamic className : error handling
+          className={emptyFields?.includes("load") ? "error" : ""} // dynamic className : error handling
         />
         {errorPopup.includes("load") && (
           <div className="popup">
@@ -124,7 +133,7 @@ const WorkoutForm = () => {
           // type="number"
           onChange={(e) => handleReps(e)}
           value={reps}
-          className={emptyFields.includes("reps") ? "error" : ""} // dynamic className : error handling
+          className={emptyFields?.includes("reps") ? "error" : ""} // dynamic className : error handling
         />
         {errorPopup.includes("reps") && (
           <div className="popup">

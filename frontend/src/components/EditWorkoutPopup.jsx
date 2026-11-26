@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useWorkoutsContext } from "../hooks/useWorkoutContext";
-
+import {useAuthContext} from "../hooks/useAuthContext"
 const EditWorkoutPopup = ({ workout, onCancel }) => {
-  // states which workout values on popup (initial values from workout object and their properties specific to which you originally give in backend)
+  // states which workout values on popup (initial values from workout object and their properties specific to which you originally give/saved in backend)
 
   const { dispatch } = useWorkoutsContext(); // hook cannot be called inside another function, main function ke andar hi karna hota hai 
 
@@ -13,6 +13,8 @@ const EditWorkoutPopup = ({ workout, onCancel }) => {
   const updatedData = { title, load, reps };
 
   const API = import.meta.env.VITE_API_URL;
+
+  const {user} = useAuthContext(); // auth hook
 
   const saveEditWorkout = async () => {
     // The edited data (payload) is passed to the handleSaveEdit function when  save button is clicked and function is called
@@ -25,6 +27,7 @@ const EditWorkoutPopup = ({ workout, onCancel }) => {
       const response = await fetch(`${API}/api/updateWorkout/${workout._id}`, {  // 404 is liye aya response because route shai nai tha : forget to write /api/
         method: "PATCH", //specify PATCH
         headers: {
+          "Authorization": `Bearer ${user.token}`,
           "Content-Type": "application/json", //tell server it's json
         },
         body: JSON.stringify(updatedData),

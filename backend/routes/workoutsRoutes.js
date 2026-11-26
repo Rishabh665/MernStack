@@ -25,6 +25,15 @@ const {
   updateWorkout,
 } = require("../controllers/workoutController");
 
+
+
+//import for middleware
+const requireAuth = require("../middleware/requireAuth")
+
+// middleware for authentication 
+  router.use(requireAuth);    // login ke liye token kyun chahiye? wth
+
+
 // GET All Route
 router.get("/getWorkouts", getAllWorkouts);
 

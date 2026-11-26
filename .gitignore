@@ -25,3 +25,6 @@ dist-ssr
 
 # Ignore entire atlas-ip-updater project
 atlas-ip-updater/
+
+# question for later (maybe: no commitment)
+backend/sawaal/
